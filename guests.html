@@ -54,7 +54,7 @@ Dear {name}, you are warmly invited to Rangsey &amp; Vinda's wedding on 07 Febru
   </div>
 
   <div class="card" id="out" style="display:none">
-    <div class="bar" style="margin:0 0 10px"><button class="btn g sm" id="copyAll">📋 Copy all links</button><button class="btn o sm" id="csv">⬇️ Download CSV</button><button class="btn sm" id="gjs">⬇️ Download guests.js</button></div>
+    <div class="bar" style="margin:0 0 10px"><button class="btn g sm" id="copyAll">📋 Copy all links</button><button class="btn o sm" id="csv">⬇️ Download CSV</button><button class="btn o sm" id="clearAll" style="color:#b3261e;border-color:#b3261e">🗑 Delete all</button><button class="btn sm" id="gjs">⬇️ Download guests.js</button></div>
     <div class="warn" style="display:block;margin:0 0 12px">⚠️ <b>Important:</b> after generating, click <b>Download guests.js</b> and upload it to the same folder as <b>index.html</b> (replace the old one every time you add guests). Without it the short links can’t show the guest’s name.</div>
     <table><thead><tr><th>#</th><th>Guest</th><th>Link</th><th>Send</th></tr></thead><tbody id="rows"></tbody></table>
   </div>
@@ -90,11 +90,17 @@ function render(){
     '<button class="btn g sm" data-c="'+i+'">📋 Link</button><button class="btn o sm" data-m="'+i+'">💬 Message</button>'+
     '<a class="btn t sm" target="_blank" href="https://t.me/share/url?url='+encodeURIComponent(L)+'&text='+encodeURIComponent(text(g).replace(L,'').trim())+'">Telegram</a>'+
     '<a class="btn w sm" target="_blank" href="https://wa.me/?text='+T+'">WhatsApp</a>'+
-    '<a class="btn sm" href="sms:?&body='+T+'">SMS</a></td></tr>';}).join('');
+    '<a class="btn sm" href="sms:?&body='+T+'">SMS</a>'+
+    '<button class="btn o sm" data-d="'+i+'" style="color:#b3261e;border-color:#b3261e">🗑 Delete</button></td></tr>';}).join('');
 }
+function delGuest(i){ const g=list[i]; if(!g||!confirm('លុប · Delete "'+g.name+'" ?\nRemember to download guests.js again and upload it, so their old link stops working.')) return;
+  let n=-1; const lines=$('names').value.split('\n').filter(l=>{ if(!l.trim()) return true; n++; return n!==i; });
+  $('names').value=lines.join('\n'); delete codes[g.name]; localStorage.setItem('wd_codes',JSON.stringify(codes)); render(); }
+$('clearAll').onclick=()=>{ if(!list.length||!confirm('លុបភ្ញៀវទាំងអស់ · Delete ALL '+list.length+' guests?')) return; $('names').value=''; codes={}; localStorage.setItem('wd_codes','{}'); render(); };
 $('gen').onclick=()=>{ if(!$('base').value.trim()) return alert('សូមបញ្ចូលតំណរបស់ធៀបអញ្ជើញជាមុនសិន · Enter the invitation address first'); render(); };
 const copy=async t=>{ try{await navigator.clipboard.writeText(t);}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();} };
 $('rows').addEventListener('click',async e=>{ const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.d!==undefined){ delGuest(+b.dataset.d); return; }
   const t=b.dataset.c!==undefined? link(list[b.dataset.c]) : text(list[b.dataset.m]); await copy(t); const o=b.textContent; b.textContent='✓ Copied'; setTimeout(()=>b.textContent=o,1200); });
 $('copyAll').onclick=async()=>{ await copy(list.map(g=>g.name+'\t'+link(g)).join('\n')); $('copyAll').textContent='✓ Copied'; setTimeout(()=>$('copyAll').textContent='📋 Copy all links',1400); };
 $('gjs').onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([guestsJs()],{type:'text/javascript'})); a.download='guests.js'; a.click(); };
