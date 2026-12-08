@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="km"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invitation Link Maker</title>
+<link href="https://fonts.googleapis.com/css2?family=Moul&family=Noto+Sans+Khmer:wght@400;600&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fcf5e4;--ink:#4a2a1c;--red:#7d1f18;--gold:#c9992c;--card:#fffaf0}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Jost','Noto Sans Khmer',sans-serif;background:var(--bg);color:var(--ink);padding:18px;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:860px){.wrap{grid-template-columns:1fr 300px;align-items:start}.pv{position:sticky;top:18px}}
+h1{font-family:'Moul';font-weight:400;font-size:1.15rem;color:var(--red);grid-column:1/-1;text-align:center}
+h1 small{display:block;font-family:'Jost';font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:#9a6b1f;margin-top:4px}
+.box{background:var(--card);border:1.5px solid var(--gold);border-radius:16px;padding:16px;margin-bottom:14px}
+.box h2{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#9a6b1f;margin-bottom:10px}
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.st{border:2px solid #e6cf9a;border-radius:14px;background:#fff;padding:10px 8px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.st i{display:block;width:54px;height:54px;border-radius:50%;margin:0 auto 6px;border:3px solid #fff;box-shadow:0 0 0 2px var(--gold)}
+.st b{display:block;font-size:.85rem}.st span{font-size:.72rem;opacity:.7}
+.st.on{border-color:var(--red);background:#fff3d6;box-shadow:0 4px 14px rgba(125,31,24,.2)}
+label{display:block;font-size:.8rem;margin:8px 0 3px;font-weight:600}
+input,textarea{width:100%;font:inherit;padding:10px 12px;border:1.5px solid #e0c98c;border-radius:10px;background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 90px;gap:10px}
+.out{word-break:break-all;background:#fff;border:1.5px dashed var(--gold);border-radius:10px;padding:10px 12px;font-size:.85rem;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button.b,a.b{border:0;border-radius:99px;padding:10px 16px;font:600 .88rem 'Jost','Noto Sans Khmer';cursor:pointer;text-decoration:none;color:#fff;background:linear-gradient(135deg,#b23a2e,#7d1f18)}
+.b.g{background:linear-gradient(135deg,#d6a93c,#a77a1b);color:#3b1410}.b.o{background:#fff;color:var(--red);border:1.5px solid var(--gold)}
+.pv .ph{width:288px;height:560px;margin:0 auto;border:8px solid #2a1410;border-radius:30px;overflow:hidden;background:#fff}
+.pv iframe{width:390px;height:760px;border:0;transform:scale(.7);transform-origin:0 0}
+.pv p{text-align:center;font-size:.75rem;opacity:.7;margin-top:8px}
+details summary{cursor:pointer;font-weight:600;font-size:.9rem}
+textarea{min-height:110px;margin-top:8px}
+.ok{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#2a1410;color:#fff;padding:9px 18px;border-radius:99px;font-size:.85rem;opacity:0;transition:.3s;pointer-events:none}.ok.s{opacity:1}
+</style></head><body>
+<div class="wrap">
+<h1>ធ្វើតំណធៀបអញ្ជើញ<small>Invitation link maker</small></h1>
+<div>
+ <div class="box"><h2>1 · ជ្រើសរើសម៉ូត · Pick a style</h2><div class="styles" id="styles"></div></div>
+ <div class="box"><h2>2 · ភ្ញៀវ · Guest</h2>
+  <div class="two"><div><label>ឈ្មោះភ្ញៀវ · Guest name</label><input id="nm" placeholder="លោក សុខា / Sokha"></div><div><label>កន្លែង · Seats</label><input id="px" type="number" min="1" placeholder="1"></div></div>
+ </div>
+ <div class="box"><h2>3 · តំណ · Your link</h2>
+  <div class="out" id="out"></div>
+  <div class="btns"><button class="b" id="cp">📋 Copy link</button><button class="b g" id="cm">💬 Copy message</button><a class="b o" id="tg" target="_blank" rel="noopener">Telegram</a><a class="b o" id="wa" target="_blank" rel="noopener">WhatsApp</a><button class="b o" id="sh" style="display:none">Share…</button><a class="b o" id="op" target="_blank" rel="noopener">Open ↗</a></div>
+  <label style="margin-top:14px">Invitation page address (the link to your index.html)</label><input id="base" placeholder="https://your-site.com/index.html">
+ </div>
+ <div class="box"><details><summary>📃 Many guests at once · ភ្ញៀវច្រើននាក់</summary>
+  <label>One guest per line (optional seats after a comma: <i>Sokha, 2</i>)</label><textarea id="bulk" placeholder="Sokha, 2&#10;លោក ចាន់ដារា&#10;Srey Neang"></textarea>
+  <div class="btns"><button class="b" id="bcp">📋 Copy all links</button></div><textarea id="bout" readonly placeholder="Links appear here"></textarea></details></div>
+</div>
+<div class="pv"><div class="ph"><iframe id="fr" title="preview"></iframe></div><p id="pvn">Preview</p></div>
+</div><div class="ok" id="ok">Copied ✓</div>
+<script>
+const ST=[['', 'ក្រហមមាស','Crimson & Gold','#b8362b','#c9992c'],['2','បៃតងមាស','Emerald & Gold','#13624a','#c9992c'],['3','រាត្រីរាជ','Royal Night','#240d10','#f1d27a'],['4','ខៀវរាជ','Royal Sapphire','#1d3f8f','#c9992c'],['5','ផ្កាឈូក','Rose Blush','#d2517a','#f3dfae'],['6','ស្វាយសូត្រ','Silk Purple','#2f1c4d','#f1d27a']];
+const $=i=>document.getElementById(i); let cur='';
+let base=''; try{base=localStorage.getItem('invBase')||''}catch(e){}
+if(!base&&/^https?:/.test(location.href)) base=location.href.split(/[?#]/)[0].replace(/[^\/]*$/,'index.html');
+$('base').value=base;
+$('styles').innerHTML=ST.map(s=>`<button class="st" data-s="${s[0]}"><i style="background:linear-gradient(135deg,${s[3]} 55%,${s[4]} 55%)"></i><b>${s[1]}</b><span>${s[2]}</span></button>`).join('');
+function mk(name,pax){const b=$('base').value.trim()||'index.html',q=[];if(cur)q.push('style='+cur);if(name)q.push('to='+encodeURIComponent(name));if(pax>1)q.push('pax='+pax);return b+(q.length?'?'+q.join('&'):'')}
+function upd(){
+  document.querySelectorAll('.st').forEach(e=>e.classList.toggle('on',e.dataset.s===cur));
+  const n=$('nm').value.trim(),p=parseInt($('px').value,10)||0,l=mk(n,p);
+  $('out').textContent=l;
+  const msg='សូមគោរពអញ្ជើញ '+(n||'ភ្ញៀវកិត្តិយស')+' 💐\nសូមចុចតំណខាងក្រោមដើម្បីមើលធៀបមង្គលការ\nPlease open your wedding invitation:\n'+l;
+  $('tg').href='https://t.me/share/url?url='+encodeURIComponent(l)+'&text='+encodeURIComponent(msg.split('\n').slice(0,3).join('\n'));
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(msg); $('op').href=l; $('cm').dataset.m=msg; $('cp').dataset.l=l;
+  const pv=mk(n,p),u=new URL(pv,location.href); u.searchParams.set('skip','1');
+  const nu=u.href; if($('fr').dataset.u!==nu){$('fr').dataset.u=nu;$('fr').src=nu;}
+  $('pvn').textContent='Preview · '+ST.find(s=>s[0]===cur)[2];
+  try{localStorage.setItem('invBase',$('base').value.trim())}catch(e){}
+  const rows=$('bulk').value.split('\n').map(x=>x.trim()).filter(Boolean).map(r=>{const [a,b]=r.split(',');return a.trim()+' — '+mk(a.trim(),parseInt(b,10)||0)});
+  $('bout').value=rows.join('\n');
+}
+function toast(t){const o=$('ok');o.textContent=t||'Copied ✓';o.classList.add('s');setTimeout(()=>o.classList.remove('s'),1400)}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast()}
+$('styles').onclick=e=>{const b=e.target.closest('.st');if(b){cur=b.dataset.s;upd()}};
+['nm','px','base','bulk'].forEach(i=>$(i).oninput=upd);
+$('cp').onclick=()=>copy($('cp').dataset.l);$('cm').onclick=()=>copy($('cm').dataset.m);$('bcp').onclick=()=>copy($('bout').value);
+if(navigator.share){$('sh').style.display='';$('sh').onclick=()=>navigator.share({text:$('cm').dataset.m}).catch(()=>{})}
+upd();
+</script></body></html>

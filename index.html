@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Jost:wght@400;500;600&family=Moul&family=Noto+Serif+Khmer:wght@400;600&family=Noto+Sans+Khmer:wght@400;600&display=swap" rel="stylesheet">
+<script>(function(){var s=(new URLSearchParams(location.search).get('style')||'').toLowerCase(),m={'2':'2','emerald':'2','green':'2','3':'3','royal':'3','night':'3','4':'4','sapphire':'4','blue':'4','5':'5','rose':'5','pink':'5','6':'6','purple':'6','silk':'6'};if(m[s])document.documentElement.dataset.t=m[s];})();</script>
 <script src="guests.js" onerror="void 0"></script>
 <style>
 :root{
@@ -196,6 +197,41 @@ footer p{font-family:var(--serif);font-size:1.1rem}
 .divider:before,.divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold))}.divider:after{transform:scaleX(-1)}
 @media (min-width:760px){section{padding:72px 22px}.vine{width:90px;opacity:.65}.vl{left:-20px}.vr{right:-20px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}#petals{display:none}}
+
+/* ---------- location QR ---------- */
+.qrbox{margin:22px auto 0;max-width:300px;background:var(--paper);border:1px solid #d9b866;border-radius:18px;padding:18px 16px 16px;box-shadow:0 8px 22px rgba(94,21,17,.09)}
+.qrbox .qrt{font-family:var(--moul);font-size:.9rem;color:var(--deep)}
+.qrbox small{display:block;font-family:var(--serif);letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;color:var(--sage);font-weight:700}
+.qrbox .qr{display:block;width:188px;max-width:72%;margin:12px auto 10px;background:#fff;padding:10px;border-radius:10px;outline:2px solid #c9992c;outline-offset:2px}
+.qrbox .qr svg{display:block;width:100%;height:auto}
+.qrbox .qrn{font-family:'Noto Serif Khmer',serif;font-size:.78rem;color:#7a4a35;line-height:1.7}
+/* ---------- extra styles: ?style=2..6 — each style is only the variables below ---------- */
+html[data-t="2"]{--cream:#f4f1de;--paper:#fffdf4;--deep:#0d4535;--rose:#13624a;--blush:#d7ead6;--ink:#1d3b30;--g1:#1f8a67;--g2:#0b3d2e;--amp:#b8862b;--sub:#8f6a1a;--txt:#2c4a3e;--txt2:#3d5c50;--gc1:#fffdf4;--gc2:#e9f1dc;--m1:#fffdf4;--m2:#d7ead6;--ic1:#e3f0df;--ic2:#fff;--icc:#0d4535;--b1:#1f8a67;--b2:#0b3d2e;--bsh:rgba(13,69,53,.35);--dot:#13624a;--ring:#d7ead6;--in1:#fbf8e8;--in2:#cfe0c4;--e1:#1d7a5c;--e2:#0c3f2f;--f1:#166a50;--f2:#0f5340;--seal:#0b3d2e}
+html[data-t="3"]{--cream:#240d10;--paper:#3a1519;--deep:#f1d27a;--rose:#f1d27a;--blush:#5a2a2a;--ink:#f5e6bd;--sage:#d9b866;--g1:#f8e08f;--g2:#c9992c;--amp:#f1d27a;--sub:#d9b866;--txt:#f0e0b8;--txt2:#e8d7a8;--gc1:#43191d;--gc2:#2c1013;--m1:#4a1d20;--m2:#2a0f12;--ic1:#5a2a2a;--ic2:#5a2a2a;--icc:#f1d27a;--b1:#b23a2e;--b2:#7d1f18;--bsh:rgba(155,44,44,.35);--dot:#f1d27a;--ring:#5a2a2a;--in1:#3a1519;--in2:#1a0709;--e1:#b23a2e;--e2:#7d1f18;--f1:#a8342b;--f2:#8e2a22;--seal:#5e1511;--gf:none}
+html[data-t="4"]{--cream:#f3f5fb;--paper:#fdfdf9;--deep:#14306b;--rose:#1d3f8f;--blush:#d9e3f7;--ink:#1b2a4a;--g1:#2c58b8;--g2:#102a63;--amp:#b8862b;--sub:#8f6a1a;--txt:#23324f;--txt2:#44557a;--gc1:#fffdf6;--gc2:#e6ecf8;--m1:#fffdf6;--m2:#d9e3f7;--ic1:#e0e8f8;--ic2:#fff;--icc:#14306b;--b1:#2c58b8;--b2:#102a63;--bsh:rgba(20,48,107,.35);--dot:#1d3f8f;--ring:#d9e3f7;--in1:#f8f9fd;--in2:#c9d6ee;--e1:#2a54ad;--e2:#112c6b;--f1:#1f4396;--f2:#14336f;--seal:#0f2a63}
+html[data-t="5"]{--cream:#fcf2f3;--paper:#fffafa;--deep:#8a2850;--rose:#b83a63;--blush:#f8d9e2;--ink:#4a2330;--g1:#d2517a;--g2:#8f2147;--amp:#b8862b;--sub:#9a6b1f;--txt:#5a2e3b;--txt2:#7a4452;--gc1:#fffafb;--gc2:#fbe6ec;--m1:#fffafb;--m2:#f8d9e2;--ic1:#fbe3ea;--ic2:#fff;--icc:#8a2850;--b1:#d2517a;--b2:#9a2a52;--bsh:rgba(154,42,82,.35);--dot:#b83a63;--ring:#f8d9e2;--in1:#fff8f8;--in2:#f3cfd9;--e1:#c94a73;--e2:#8f2147;--f1:#b83a63;--f2:#9a2a52;--seal:#5e1530}
+html[data-t="6"]{--cream:#1e1133;--paper:#2f1c4d;--deep:#f1d27a;--rose:#f1d27a;--blush:#4a2f75;--ink:#f5e6bd;--sage:#d9b866;--g1:#f8e08f;--g2:#c9992c;--amp:#f1d27a;--sub:#d9b866;--txt:#efe2c0;--txt2:#e2d3f0;--gc1:#35205a;--gc2:#24133f;--m1:#3a2260;--m2:#1e1133;--ic1:#4a2f75;--ic2:#4a2f75;--icc:#f1d27a;--b1:#7c4dbb;--b2:#4a2a85;--bsh:rgba(74,42,133,.45);--dot:#f1d27a;--ring:#4a2f75;--in1:#35205a;--in2:#150b26;--e1:#6b3fb0;--e2:#3b1f75;--f1:#5a3398;--f2:#472a7c;--seal:#2b1250;--gf:none}
+html[data-t] .names span,html[data-t] h2.t,html[data-t] footer .script,html[data-t] .guest:not(.khn){background-image:linear-gradient(180deg,var(--g1),var(--g2))}
+html[data-t] .names .amp{color:var(--amp);-webkit-text-fill-color:var(--amp)}
+html[data-t] .sub,html[data-t] .dear{color:var(--sub)}
+html[data-t] .kt{color:var(--txt)}
+html[data-t] .kt .couple b,html[data-t] .kt .end{color:var(--rose)}
+html[data-t] .msg-en,html[data-t] .note,html[data-t] .info em,html[data-t] .prog span,html[data-t] .soon,html[data-t] .qrbox .qrn{color:var(--txt2)}
+html[data-t] .gcard{background:linear-gradient(180deg,var(--gc1),var(--gc2))}
+html[data-t] .kt .gold{filter:var(--gf,drop-shadow(0 1px 0 rgba(255,255,255,.7)))}
+html[data-t] .kt .mono{background:radial-gradient(circle,var(--m1),var(--m2));color:var(--deep)}
+html[data-t] .info .ic{background:linear-gradient(135deg,var(--ic1),var(--ic2));color:var(--icc)}
+html[data-t] .btn{background:linear-gradient(135deg,var(--b1),var(--b2));box-shadow:0 8px 20px var(--bsh);color:#fff}
+html[data-t] .btn.g{background:linear-gradient(135deg,#d6a93c,#a77a1b);color:#3b1410}
+html[data-t] .btn.o{background:var(--paper);color:var(--deep);box-shadow:none}
+html[data-t] .prog li:before{background:var(--dot);box-shadow:0 0 0 4px var(--ring)}
+html[data-t] #intro{background:radial-gradient(circle at 50% 30%,var(--in1),var(--in2) 72%)}
+html[data-t] #intro .hint,html[data-t] .tap{color:var(--deep)}
+html[data-t] .env .back{background:linear-gradient(160deg,var(--e1),var(--e2))}
+html[data-t] .env .flap{background:linear-gradient(180deg,var(--f1),var(--f2))}
+html[data-t] .env .front polygon:nth-child(-n+2){fill:var(--f1)}
+html[data-t] .env .front polygon:nth-child(3){fill:var(--f2)}
+html[data-t] .env .seal{color:var(--seal)}
 </style>
 </head>
 <body class="lock">
@@ -290,6 +326,7 @@ footer p{font-family:var(--serif);font-size:1.1rem}
     <ul class="prog" id="prog" style="display:none"></ul>
     <div class="soon rv" id="soon" style="display:none">ព័ត៌មានលម្អិតអំពីម៉ោង និងទីកន្លែង នឹងផ្តល់ជូនឆាប់ៗនេះ<br><span style="font-family:var(--serif);font-style:italic">Time &amp; venue details will follow soon.</span></div>
     <div class="row rv" id="mapRow" style="display:none"><a class="btn" id="mapBtn" target="_blank" rel="noopener">📍 មើលផែនទី · Open map</a></div>
+    <div class="qrbox rv" style="--d:.25s"><div class="qrt">ស្កេនដើម្បីមើលទីតាំង</div><small>Scan for location</small><a class="qr" href="https://www.google.com/maps?q=13.4882850,103.0167290" target="_blank" rel="noopener" aria-label="Open map"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code: wedding location"><path stroke="#2a0f12" d="M0 0.5h7m2 0h2m1 0h1m1 0h1m3 0h3m2 0h1m2 0h7m-33 1h1m5 0h1m3 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m2 0h4m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m6 0h1m2 0h2m4 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h6m3 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m2 0h1m2 0h1m7 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m2 0h2m1 0h1m1 0h1m4 0h4m-25 1h1m1 0h5m2 0h1m2 0h2m2 0h3m3 0h1m1 0h1m1 0h5m-31 1h2m1 0h3m1 0h2m4 0h2m1 0h6m1 0h1m2 0h2m1 0h4m-32 1h3m2 0h3m4 0h5m2 0h2m2 0h2m2 0h1m1 0h1m-31 1h4m1 0h1m1 0h1m2 0h2m1 0h1m2 0h4m1 0h1m1 0h1m1 0h1m2 0h3m1 0h1m-32 1h1m2 0h1m1 0h2m1 0h4m1 0h1m1 0h1m3 0h1m2 0h1m4 0h2m1 0h2m-28 1h1m1 0h2m3 0h2m1 0h1m1 0h3m2 0h6m1 0h4m-31 1h1m3 0h3m4 0h1m1 0h3m2 0h1m1 0h1m1 0h4m2 0h2m-31 1h5m1 0h6m2 0h1m5 0h2m1 0h5m1 0h1m-30 1h1m1 0h4m1 0h1m1 0h1m3 0h4m1 0h1m2 0h1m1 0h2m1 0h3m2 0h1m-33 1h2m1 0h2m2 0h5m6 0h4m1 0h5m1 0h2m1 0h1m-33 1h2m2 0h5m1 0h3m2 0h2m1 0h1m2 0h1m5 0h2m1 0h1m-31 1h2m1 0h2m2 0h5m2 0h1m4 0h5m3 0h6m-32 1h6m5 0h4m2 0h3m7 0h2m-30 1h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h4m1 0h1m1 0h4m1 0h2m4 0h1m-33 1h1m1 0h5m1 0h3m11 0h1m2 0h1m1 0h2m1 0h2m-32 1h1m2 0h3m4 0h1m3 0h1m1 0h1m2 0h1m1 0h2m1 0h4m2 0h1m-31 1h1m1 0h2m2 0h3m4 0h2m1 0h2m4 0h1m1 0h6m1 0h1m-24 1h2m2 0h1m1 0h1m1 0h4m1 0h1m1 0h2m3 0h1m1 0h3m-33 1h7m2 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h2m3 0h3m1 0h2m1 0h2m1 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h4m1 0h4m3 0h1m3 0h6m-30 1h1m1 0h3m1 0h1m1 0h1m4 0h3m2 0h2m2 0h2m1 0h1m2 0h1m2 0h2m-33 1h1m1 0h3m1 0h1m1 0h2m4 0h3m1 0h1m1 0h8m2 0h1m-31 1h1m5 0h1m2 0h1m1 0h3m1 0h1m3 0h3m1 0h1m1 0h2m1 0h1m1 0h1m-31 1h7m1 0h4m3 0h3m4 0h1m1 0h1m2 0h1m1 0h1m1 0h1"/></svg></a><div class="qrn">ប្រើកាមេរ៉ាទូរស័ព្ទស្កេន · Point your phone camera here</div></div>
   </section>
 
   <!-- ============ RSVP ============ -->
@@ -329,7 +366,7 @@ const WEDDING = {
     bride: 'សេង វិនដា',            brideFather: 'សេង ហាន',          brideMother: 'ស គិមលៀន',
     lunar: '១កើត ខែមាឃ ឆ្នាំមមី អដ្ឋស័ក ព.ស.២៥៧០'   // Khmer lunar date – please verify with a Khmer calendar
   },
-  mapUrl: '',                  // Google Maps share link
+  mapUrl: 'https://maps.google.com?q=13.4882850,103.0167290&entry=gps&shh=CAE&lucs=,94231188,100821559,47071704,94218641,100849095,100838877,121816461,100798797&g_st=ifm',  // Google Maps share link (QR below uses the short form of the same pin)
   dressCode: '',               // e.g. 'Traditional Khmer attire'
   programme: [                 // e.g. {time:'08:00', title:'Procession / ជួបជុំភ្ញៀវ'}
   ],
@@ -491,7 +528,7 @@ vine($('vl')); vine($('vr'));
 /* falling petals */
 (function(){
   const cv=$('petals'),x=cv.getContext('2d'); let W,H,P=[],running=false,burst=0;
-  const cols=['#e8c15a','#f2d98a','#fff3cf','#c0392b','#e9a23b','#f6e3a1'];
+  const cols=({'2':['#e8c15a','#f2d98a','#fff3cf','#2f8f6b','#9bd1b5','#f6e3a1'],'4':['#e8c15a','#f2d98a','#fff3cf','#6f93d9','#bcd0f2','#f6e3a1'],'5':['#e8c15a','#f2d98a','#fff3cf','#e58aa8','#f7c6d4','#f6e3a1'],'6':['#e8c15a','#f2d98a','#fff3cf','#a77fe0','#d8c3f5','#f6e3a1']})[document.documentElement.dataset.t]||['#e8c15a','#f2d98a','#fff3cf','#c0392b','#e9a23b','#f6e3a1'];
   function rs(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;} rs(); addEventListener('resize',rs);
   const mk=(top)=>({x:Math.random()*W,y:top?-30*devicePixelRatio:Math.random()*H,s:(7+Math.random()*9)*devicePixelRatio,vy:(.5+Math.random()*1.1)*devicePixelRatio,vx:(Math.random()-.5)*.6*devicePixelRatio,r:Math.random()*6.28,vr:(Math.random()-.5)*.04,w:Math.random()*6.28,c:cols[Math.random()*cols.length|0],a:.55+Math.random()*.4});
   const N=innerWidth<600?16:30; for(let i=0;i<N;i++)P.push(mk(false));
@@ -524,6 +561,7 @@ document.querySelectorAll('.frame img,#phTri img,#phDuo img,.oval img').forEach(
 $('lb').onclick=()=>$('lb').classList.remove('show');
 let audio; function startMusic(){ if(!WEDDING.music) return; audio=new Audio(WEDDING.music); audio.loop=true; audio.play().then(()=>{$('music').style.display='block';}).catch(()=>{$('music').style.display='block';$('music').textContent='🔇';}); }
 $('music').onclick=()=>{ if(!audio) return; if(audio.paused){audio.play();$('music').textContent='🎵';}else{audio.pause();$('music').textContent='🔇';} };
+{const tc={'2':'#f4f1de','3':'#240d10','4':'#f3f5fb','5':'#fcf2f3','6':'#1e1133'}[document.documentElement.dataset.t]; if(tc) document.querySelector('meta[name=theme-color]').content=tc;}
 if(new URLSearchParams(location.search).has('skip')){ $('intro').classList.add('gone'); document.body.classList.remove('lock'); startReveal(); }
 </script>
 </body>
