@@ -41,7 +41,7 @@ textarea{min-height:110px;margin-top:8px}
  <div class="box"><h2>3 · តំណ · Your link</h2>
   <div class="out" id="out"></div>
   <div class="btns"><button class="b" id="cp">📋 Copy link</button><button class="b g" id="cm">💬 Copy message</button><a class="b o" id="tg" target="_blank" rel="noopener">Telegram</a><a class="b o" id="wa" target="_blank" rel="noopener">WhatsApp</a><button class="b o" id="sh" style="display:none">Share…</button><a class="b o" id="op" target="_blank" rel="noopener">Open ↗</a></div>
-  <label style="margin-top:14px">Invitation page address (the link to your index.html)</label><input id="base" placeholder="https://your-site.com/index.html">
+  <label style="margin-top:14px">Invitation page address (your website link, no need for index.html)</label><input id="base" placeholder="https://your-site.com/">
  </div>
  <div class="box"><details><summary>📃 Many guests at once · ភ្ញៀវច្រើននាក់</summary>
   <label>One guest per line (optional seats after a comma: <i>Sokha, 2</i>)</label><textarea id="bulk" placeholder="Sokha, 2&#10;លោក ចាន់ដារា&#10;Srey Neang"></textarea>
@@ -51,18 +51,20 @@ textarea{min-height:110px;margin-top:8px}
 </div><div class="ok" id="ok">Copied ✓</div>
 <script>
 const ST=[['', 'ក្រហមមាស','Crimson & Gold','#b8362b','#c9992c'],['2','បៃតងមាស','Emerald & Gold','#13624a','#c9992c'],['3','រាត្រីរាជ','Royal Night','#240d10','#f1d27a'],['4','ខៀវរាជ','Royal Sapphire','#1d3f8f','#c9992c'],['5','ផ្កាឈូក','Rose Blush','#d2517a','#f3dfae'],['6','ស្វាយសូត្រ','Silk Purple','#2f1c4d','#f1d27a']];
+const COUPLE='Rangsey & Vinda',DATE_KM='០៧ កុម្ភៈ ២០២៧',DATE_EN='07 February 2027',DEFAULT_BASE='https://mbr2sa02-design.github.io/Vinda-Weeding-Invitation/';
 const $=i=>document.getElementById(i); let cur='';
 let base=''; try{base=localStorage.getItem('invBase')||''}catch(e){}
-if(!base&&/^https?:/.test(location.href)) base=location.href.split(/[?#]/)[0].replace(/[^\/]*$/,'index.html');
-$('base').value=base;
+if(!base) base=/^https?:/.test(location.href)?location.href.split(/[?#]/)[0].replace(/[^\/]*$/,''):DEFAULT_BASE;
+$('base').value=base.replace(/index\.html$/,'');
 $('styles').innerHTML=ST.map(s=>`<button class="st" data-s="${s[0]}"><i style="background:linear-gradient(135deg,${s[3]} 55%,${s[4]} 55%)"></i><b>${s[1]}</b><span>${s[2]}</span></button>`).join('');
-function mk(name,pax){const b=$('base').value.trim()||'index.html',q=[];if(cur)q.push('style='+cur);if(name)q.push('to='+encodeURIComponent(name));if(pax>1)q.push('pax='+pax);return b+(q.length?'?'+q.join('&'):'')}
+function mk(name,pax){const b=($('base').value.trim()||DEFAULT_BASE).replace(/index\.html$/,''),q=[];if(cur)q.push('style='+cur);if(name)q.push('to='+encodeURIComponent(name));if(pax>1)q.push('pax='+pax);return b+(q.length?'?'+q.join('&'):'')}
 function upd(){
   document.querySelectorAll('.st').forEach(e=>e.classList.toggle('on',e.dataset.s===cur));
   const n=$('nm').value.trim(),p=parseInt($('px').value,10)||0,l=mk(n,p);
   $('out').textContent=l;
-  const msg='សូមគោរពអញ្ជើញ '+(n||'ភ្ញៀវកិត្តិយស')+' 💐\nសូមចុចតំណខាងក្រោមដើម្បីមើលធៀបមង្គលការ\nPlease open your wedding invitation:\n'+l;
-  $('tg').href='https://t.me/share/url?url='+encodeURIComponent(l)+'&text='+encodeURIComponent(msg.split('\n').slice(0,3).join('\n'));
+  const kn=n||'ភ្ញៀវកិត្តិយស',en=n||'Guest';
+  const msg='សូមគោរពអញ្ជើញ '+kn+' ចូលរួមពិធីមង្គលការរបស់យើងខ្ញុំ '+COUPLE+' ថ្ងៃទី '+DATE_KM+' 💐\nសូមចុចមើលធៀបអញ្ជើញរបស់អ្នកទីនេះ៖\n\nDear '+en+', you are warmly invited to '+COUPLE.replace(' & ',' & ')+'\'s wedding on '+DATE_EN+'. Your invitation: '+l;
+  $('tg').href='https://t.me/share/url?url='+encodeURIComponent(l)+'&text='+encodeURIComponent(msg.split('\n').slice(0,2).join('\n'));
   $('wa').href='https://wa.me/?text='+encodeURIComponent(msg); $('op').href=l; $('cm').dataset.m=msg; $('cp').dataset.l=l;
   const pv=mk(n,p),u=new URL(pv,location.href); u.searchParams.set('skip','1');
   const nu=u.href; if($('fr').dataset.u!==nu){$('fr').dataset.u=nu;$('fr').src=nu;}
